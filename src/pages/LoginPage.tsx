@@ -7,6 +7,7 @@ import { ArrowRight, Loader2, Sparkles } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import { BusinessIcon } from '../components/BusinessIcon';
 import { LanguageSelector } from '../components/LanguageSelector';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { BUSINESS_LIST } from '../config/businesses';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
@@ -71,6 +72,7 @@ export const LoginPage: React.FC = () => {
             <BrandLogo variant="dark" size="md" />
           </Link>
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <LanguageSelector compact />
             <p className="text-sm text-slate-brand">
               New to Vendora?{' '}

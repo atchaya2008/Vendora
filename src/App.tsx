@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
 import { ToastProvider } from './context/ToastContext';
 import { I18nProvider } from './context/I18nContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { AppLayout } from './components/AppLayout';
 import { LoadingScreen } from './components/UI';
 import { LandingPage } from './pages/LandingPage';
@@ -57,13 +58,15 @@ const AppRoutes: React.FC = () => {
 export function App() {
   return (
     <BrowserRouter>
-      <I18nProvider>
-        <ToastProvider>
-          <AppProvider>
-            <AppRoutes />
-          </AppProvider>
-        </ToastProvider>
-      </I18nProvider>
+      <ThemeProvider>
+        <I18nProvider>
+          <ToastProvider>
+            <AppProvider>
+              <AppRoutes />
+            </AppProvider>
+          </ToastProvider>
+        </I18nProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

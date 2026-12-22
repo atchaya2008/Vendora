@@ -12,6 +12,7 @@ import {
 import { BrandLogo } from '../components/BrandLogo';
 import { BusinessIcon } from '../components/BusinessIcon';
 import { LanguageSelector } from '../components/LanguageSelector';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { BUSINESS_LIST } from '../config/businesses';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
@@ -45,13 +46,8 @@ export const LandingPage: React.FC = () => {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <BrandLogo variant="dark" size="md" />
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <LanguageSelector compact />
-            {mode === 'demo' && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-amber-soft border border-amber-brand/30 px-2.5 py-1 text-xs font-semibold text-amber-text">
-                <Sparkles className="h-3.5 w-3.5" />
-                Demo Mode Ready
-              </span>
-            )}
             {user ? (
               <Link to="/dashboard" className="v-btn-primary">
                 {t('landing_open_workspace')}

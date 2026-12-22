@@ -21,6 +21,8 @@ import {
 import { BrandLogo } from './BrandLogo';
 import { BusinessIcon } from './BusinessIcon';
 import { LanguageSelector } from './LanguageSelector';
+import { ThemeToggle } from './ThemeToggle';
+import { ChatbotWidget } from './ChatbotWidget';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
 import { useI18n } from '../context/I18nContext';
@@ -183,16 +185,16 @@ export const AppLayout: React.FC = () => {
         })}
       </nav>
 
-      {/* Demo mode footer notice + quick switcher */}
+      {/* Footer notice */}
       <div className="p-3 mt-auto border-t border-white/10">
         {mode === 'demo' && (
           <div className="mb-2.5 rounded-lg bg-forest-dark/70 px-3 py-2 text-[11px] text-mint/85 border border-white/10">
             <div className="flex items-center gap-1.5 font-semibold text-mint">
               <Sparkles className="h-3.5 w-3.5" />
-              Local Demo Mode
+              Local Workspace
             </div>
             <p className="mt-0.5 text-white/60 leading-snug">
-              Saved in this browser&apos;s localStorage. Not cloud-synced.
+              Saved locally in this browser.
             </p>
           </div>
         )}
@@ -258,25 +260,26 @@ export const AppLayout: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <ThemeToggle />
             <LanguageSelector compact />
-            {/* Demo Switcher */}
+            {/* Workspace Switcher */}
             {mode === 'demo' && (
               <div className="relative" ref={switcherRef}>
                 <button
                   type="button"
                   onClick={() => setSwitcherOpen((v) => !v)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-amber-brand/40 bg-amber-soft px-2.5 py-1.5 text-xs font-semibold text-amber-text hover:bg-[#faeac9] transition-colors"
-                  title="Switch between the four Vendora demo business workspaces"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-brand/30 bg-emerald-soft px-2.5 py-1.5 text-xs font-semibold text-emerald-hover hover:bg-mint-soft transition-colors"
+                  title="Switch between the four Vendora business workspaces"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-brand" />
-                  <span className="hidden md:inline">Demo:</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-brand" />
+                  <span className="hidden md:inline">Store:</span>
                   {config.shortLabel}
                   <ChevronDown className="h-3.5 w-3.5" />
                 </button>
                 {switcherOpen && (
                   <div className="absolute right-0 mt-2 w-64 rounded-xl border border-slate-border bg-white p-1.5 shadow-modal z-40">
                     <p className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-light">
-                      Switch Demo Workspace
+                      Switch Storefront
                     </p>
                     {BUSINESS_LIST.map((b) => {
                       const active = b.type === business.businessType && business.id.startsWith('demo_biz_');
@@ -437,6 +440,7 @@ export const AppLayout: React.FC = () => {
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto fade-in">
           <Outlet />
         </main>
+        <ChatbotWidget />
       </div>
     </div>
   );

@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Save, LogOut, RotateCcw, Loader2, ShieldCheck, Sparkles } from 'lucide-react';
+import { Save, LogOut, RotateCcw, Loader2, ShieldCheck, MessageCircle, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
 import { useI18n } from '../context/I18nContext';
 import { ConfirmDialog, PageHeader } from '../components/UI';
 import { BusinessIcon } from '../components/BusinessIcon';
 import { LanguageSelector } from '../components/LanguageSelector';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { CurrencyCode } from '../types';
 
 export const SettingsPage: React.FC = () => {
-  const { user, business, config, mode, saveSettings, logout, resetDemoData } = useApp();
+  const { user, business, config, mode, alerts, saveSettings, logout, resetDemoData } = useApp();
   const toast = useToast();
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -86,6 +87,19 @@ export const SettingsPage: React.FC = () => {
   const handleLogout = async () => {
     await logout();
     navigate('/');
+  };
+
+  const handleSendWhatsAppAlerts = () => {
+    const phone = (contactNumber || business.contactNumber || '').replace(/\D/g, '');
+    if (!phone) {
+      toast.error('Phone number required', 'Enter your mobile WhatsApp number above and save.');
+      return;
+    }
+    const topAlerts = alerts.slice(0, 5).map((a) => `• ${a.title}`).join('\n') || '• All stock levels healthy';
+    const msg = `Vendora Alert for ${business.shopName}:\n${topAlerts}`;
+    const url = `https://wa.me/${phone.length === 10 ? `91${phone}` : phone}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    toast.success('WhatsApp alert ready', 'Opened WhatsApp with your live store alerts.');
   };
 
   return (
@@ -173,9 +187,12 @@ export const SettingsPage: React.FC = () => {
             <h2 className="text-base font-bold text-forest">
               {t('settings_preferences')}
             </h2>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-slate-brand">{t('common_language')}:</span>
-              <LanguageSelector />
+            <div className="flex items-center gap-3 flex-wrap">
+              <ThemeToggle />
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold text-slate-brand">{t('common_language')}:</span>
+                <LanguageSelector />
+              </div>
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -259,6 +276,14 @@ export const SettingsPage: React.FC = () => {
           </p>
         </div>
         <div className="flex items-center gap-2.5 flex-wrap">
+          <button
+            type="button"
+            onClick={handleSendWhatsAppAlerts}
+            className="v-btn-secondary text-xs"
+          >
+            <MessageCircle className="h-3.5 w-3.5 text-emerald-brand" />
+            Send WhatsApp Alerts
+          </button>
           {isSeedDemo && (
             <button
               type="button"

@@ -6,9 +6,11 @@ import { z } from 'zod';
 import { ArrowRight, Loader2, Sparkles } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import { BusinessIcon } from '../components/BusinessIcon';
+import { LanguageSelector } from '../components/LanguageSelector';
 import { BUSINESS_LIST } from '../config/businesses';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
+import { useI18n } from '../context/I18nContext';
 import { BusinessType } from '../types';
 
 const loginSchema = z.object({
@@ -21,6 +23,7 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 export const LoginPage: React.FC = () => {
   const { login, switchDemoBusiness, mode } = useApp();
   const toast = useToast();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
 
@@ -67,20 +70,23 @@ export const LoginPage: React.FC = () => {
           <Link to="/">
             <BrandLogo variant="dark" size="md" />
           </Link>
-          <p className="text-sm text-slate-brand">
-            New to Vendora?{' '}
-            <Link to="/register" className="font-semibold text-emerald-brand hover:underline">
-              Create account
-            </Link>
-          </p>
+          <div className="flex items-center gap-3">
+            <LanguageSelector compact />
+            <p className="text-sm text-slate-brand">
+              New to Vendora?{' '}
+              <Link to="/register" className="font-semibold text-emerald-brand hover:underline">
+                Create account
+              </Link>
+            </p>
+          </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-5xl w-full px-4 sm:px-6 py-10 sm:py-16 grid gap-8 lg:grid-cols-12 items-start">
         <div className="lg:col-span-5 v-card p-6 sm:p-8">
-          <h1 className="text-2xl font-bold tracking-tight text-forest">Sign in to Vendora</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-forest">{t('auth_sign_in_title')}</h1>
           <p className="mt-1.5 text-sm text-slate-brand">
-            Access your business dashboard, live stock, and sales intelligence.
+            {t('auth_sign_in_sub')}
           </p>
 
           <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">

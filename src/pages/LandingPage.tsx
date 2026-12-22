@@ -11,14 +11,17 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import { BusinessIcon } from '../components/BusinessIcon';
+import { LanguageSelector } from '../components/LanguageSelector';
 import { BUSINESS_LIST } from '../config/businesses';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
+import { useI18n } from '../context/I18nContext';
 import { BusinessType } from '../types';
 
 export const LandingPage: React.FC = () => {
   const { user, mode, switchDemoBusiness } = useApp();
   const toast = useToast();
+  const { t } = useI18n();
   const navigate = useNavigate();
 
   const handleLaunchDemo = async (type: BusinessType) => {
@@ -42,6 +45,7 @@ export const LandingPage: React.FC = () => {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <BrandLogo variant="dark" size="md" />
           <div className="flex items-center gap-3">
+            <LanguageSelector compact />
             {mode === 'demo' && (
               <span className="hidden sm:inline-flex items-center gap-1.5 rounded-md bg-amber-soft border border-amber-brand/30 px-2.5 py-1 text-xs font-semibold text-amber-text">
                 <Sparkles className="h-3.5 w-3.5" />
@@ -50,7 +54,7 @@ export const LandingPage: React.FC = () => {
             )}
             {user ? (
               <Link to="/dashboard" className="v-btn-primary">
-                Open Workspace
+                {t('landing_open_workspace')}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             ) : (
@@ -59,10 +63,10 @@ export const LandingPage: React.FC = () => {
                   to="/login"
                   className="text-sm font-medium text-slate-brand hover:text-forest px-2 py-1.5"
                 >
-                  Sign In
+                  {t('landing_sign_in')}
                 </Link>
                 <Link to="/register" className="v-btn-primary">
-                  Get Started
+                  {t('landing_get_started')}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </>
@@ -77,25 +81,23 @@ export const LandingPage: React.FC = () => {
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-md border border-emerald-brand/25 bg-emerald-soft px-3 py-1 text-xs font-semibold text-emerald-hover mb-5">
               <Layers className="h-3.5 w-3.5" />
-              One Platform. Four Specialized Business Experiences.
+              {t('landing_badge')}
             </div>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-forest leading-[1.1]">
-              Know your stock.
+              {t('landing_hero_1')}
               <br />
-              <span className="text-emerald-brand">Own your growth.</span>
+              <span className="text-emerald-brand">{t('landing_hero_2')}</span>
             </h1>
             <p className="mt-5 max-w-xl text-base sm:text-lg text-slate-brand leading-relaxed">
-              Vendora is an intelligent inventory and retail management workspace built for
-              small businesses. Choose your store type once—Vendora adapts product fields,
-              alerts, analytics, and sales workflows to match how you actually operate.
+              {t('landing_subtitle')}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link to="/register" className="v-btn-primary px-6 py-3 text-sm font-semibold">
-                Create Your Store
+                {t('landing_cta_create')}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/login" className="v-btn-secondary px-6 py-3 text-sm font-semibold">
-                Explore Demo Accounts
+                {t('landing_cta_demo')}
               </Link>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-brand">

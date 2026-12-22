@@ -20,8 +20,10 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { BusinessIcon } from './BusinessIcon';
+import { LanguageSelector } from './LanguageSelector';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
+import { useI18n } from '../context/I18nContext';
 import { BUSINESS_LIST } from '../config/businesses';
 import { BusinessType } from '../types';
 
@@ -38,6 +40,7 @@ export const AppLayout: React.FC = () => {
     logout,
   } = useApp();
   const toast = useToast();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -75,13 +78,13 @@ export const AppLayout: React.FC = () => {
   const urgentAlerts = alerts.filter((a) => a.severity === 'critical' || a.severity === 'warning');
 
   const navItems = [
-    { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
-    { to: '/inventory', label: config.supportsBatches ? 'Medicines & Batches' : config.supportsVariants ? 'Collections & Variants' : 'Inventory', icon: Package },
-    { to: '/sales', label: 'Sales', icon: ShoppingCart },
-    { to: '/insights', label: 'Insights', icon: Lightbulb },
-    { to: '/restock', label: 'Restock Planner', icon: RefreshCw },
-    { to: '/reports', label: 'Reports', icon: BarChart3 },
-    { to: '/settings', label: 'Settings', icon: Settings },
+    { to: '/dashboard', label: t('nav_overview'), icon: LayoutDashboard },
+    { to: '/inventory', label: t('nav_inventory'), icon: Package },
+    { to: '/sales', label: t('nav_sales'), icon: ShoppingCart },
+    { to: '/insights', label: t('nav_insights'), icon: Lightbulb },
+    { to: '/restock', label: t('nav_restock'), icon: RefreshCw },
+    { to: '/reports', label: t('nav_reports'), icon: BarChart3 },
+    { to: '/settings', label: t('nav_settings'), icon: Settings },
   ];
 
   const handleGlobalSearchSubmit = (e: React.FormEvent) => {
@@ -199,7 +202,7 @@ export const AppLayout: React.FC = () => {
           className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-forest-light hover:text-white"
         >
           <LogOut className="h-4 w-4" />
-          Sign Out
+          {t('nav_sign_out')}
         </button>
       </div>
     </div>
@@ -255,6 +258,7 @@ export const AppLayout: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <LanguageSelector compact />
             {/* Demo Switcher */}
             {mode === 'demo' && (
               <div className="relative" ref={switcherRef}>

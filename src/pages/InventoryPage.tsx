@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
+import { useI18n } from '../context/I18nContext';
 import {
   ConfirmDialog,
   EmptyState,
@@ -58,6 +59,7 @@ export const InventoryPage: React.FC = () => {
     addBatch,
   } = useApp();
   const toast = useToast();
+  const { t } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [categoryFilter, setCategoryFilter] = useState('all');
@@ -297,13 +299,7 @@ export const InventoryPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={
-          config.supportsBatches
-            ? 'Medicines & Batches'
-            : config.supportsVariants
-              ? 'Collections & Variants'
-              : 'Inventory'
-        }
+        title={t('page_inventory_title')}
         subtitle={`Showing ${filtered.length} of ${products.length} ${config.productNounPlural.toLowerCase()} in ${business.shopName}`}
         actions={
           <button

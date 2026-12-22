@@ -3,13 +3,16 @@ import { useNavigate } from 'react-router-dom';
 import { Save, LogOut, RotateCcw, Loader2, ShieldCheck, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
+import { useI18n } from '../context/I18nContext';
 import { ConfirmDialog, PageHeader } from '../components/UI';
 import { BusinessIcon } from '../components/BusinessIcon';
+import { LanguageSelector } from '../components/LanguageSelector';
 import { CurrencyCode } from '../types';
 
 export const SettingsPage: React.FC = () => {
   const { user, business, config, mode, saveSettings, logout, resetDemoData } = useApp();
   const toast = useToast();
+  const { t } = useI18n();
   const navigate = useNavigate();
 
   const [shopName, setShopName] = useState('');
@@ -88,8 +91,8 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl">
       <PageHeader
-        title="Settings"
-        subtitle="Manage shop details, currency, inventory thresholds, and intelligence windows"
+        title={t('page_settings_title')}
+        subtitle={t('page_settings_sub')}
       />
 
       {/* Active Business Banner */}
@@ -166,9 +169,15 @@ export const SettingsPage: React.FC = () => {
         </div>
 
         <div className="border-t border-slate-border pt-6">
-          <h2 className="text-base font-bold text-forest mb-4">
-            Currency &amp; Intelligence Preferences
-          </h2>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <h2 className="text-base font-bold text-forest">
+              Currency &amp; Intelligence Preferences
+            </h2>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-slate-brand">{t('common_language')}:</span>
+              <LanguageSelector />
+            </div>
+          </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <label className="v-label">Currency</label>
@@ -234,7 +243,7 @@ export const SettingsPage: React.FC = () => {
         <div className="flex justify-end pt-4 border-t border-slate-border">
           <button type="submit" disabled={saving} className="v-btn-primary px-6">
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-            Save Changes
+            {t('settings_save_changes')}
           </button>
         </div>
       </form>

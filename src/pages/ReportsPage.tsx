@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
+import { useI18n } from '../context/I18nContext';
 import { PageHeader, StatCard, StatusBadge } from '../components/UI';
 import { HorizontalBarChart, RevenueTrendChart } from '../components/Charts';
 import {
@@ -22,6 +23,7 @@ import { getInventoryValue, getProductStatus } from '../utils/inventory';
 export const ReportsPage: React.FC = () => {
   const { business, config, products, sales } = useApp();
   const toast = useToast();
+  const { t } = useI18n();
   const [range, setRange] = useState<'daily' | 'weekly' | 'monthly'>('weekly');
 
   const currency = business?.settings.currency ?? 'INR';
@@ -119,7 +121,7 @@ export const ReportsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Reports"
+        title={t('page_reports_title')}
         subtitle={`Financial & inventory performance for ${business.shopName}`}
         actions={
           <>

@@ -10,6 +10,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useI18n } from '../context/I18nContext';
 import { EmptyState, PageHeader, StatusBadge } from '../components/UI';
 import { HorizontalBarChart, VerticalBarChart } from '../components/Charts';
 import {
@@ -23,6 +24,7 @@ import { formatCurrency, formatDate } from '../utils/format';
 
 export const InsightsPage: React.FC = () => {
   const { business, config, products, sales, saveSettings } = useApp();
+  const { t } = useI18n();
   const [periodDays, setPeriodDays] = useState(14);
 
   useEffect(() => {
@@ -52,7 +54,7 @@ export const InsightsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Intelligence & Insights"
+        title={t('page_insights_title')}
         subtitle={`Explainable, rule-based retail intelligence tailored for ${config.label}`}
         actions={
           <select

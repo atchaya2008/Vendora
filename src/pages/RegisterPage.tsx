@@ -6,9 +6,11 @@ import { z } from 'zod';
 import { ArrowRight, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import { BusinessIcon } from '../components/BusinessIcon';
+import { LanguageSelector } from '../components/LanguageSelector';
 import { BUSINESS_LIST } from '../config/businesses';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
+import { useI18n } from '../context/I18nContext';
 import { BusinessType } from '../types';
 
 const registerSchema = z
@@ -33,6 +35,7 @@ type RegisterFormValues = z.infer<typeof registerSchema>;
 export const RegisterPage: React.FC = () => {
   const { register: registerAccount, mode } = useApp();
   const toast = useToast();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
 
@@ -88,12 +91,15 @@ export const RegisterPage: React.FC = () => {
           <Link to="/">
             <BrandLogo variant="dark" size="md" />
           </Link>
-          <p className="text-sm text-slate-brand">
-            Already have an account?{' '}
-            <Link to="/login" className="font-semibold text-emerald-brand hover:underline">
-              Sign in
-            </Link>
-          </p>
+          <div className="flex items-center gap-3">
+            <LanguageSelector compact />
+            <p className="text-sm text-slate-brand">
+              Already have an account?{' '}
+              <Link to="/login" className="font-semibold text-emerald-brand hover:underline">
+                {t('landing_sign_in')}
+              </Link>
+            </p>
+          </div>
         </div>
       </header>
 
@@ -101,11 +107,10 @@ export const RegisterPage: React.FC = () => {
         <div className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-forest">
-              Create your Vendora workspace
+              {t('auth_register_title')}
             </h1>
             <p className="mt-1.5 text-sm text-slate-brand">
-              Tell us about your shop once—we&apos;ll automatically configure fields, alerts, and
-              analytics for your business type.
+              {t('auth_register_sub')}
             </p>
           </div>
           {mode === 'demo' && (

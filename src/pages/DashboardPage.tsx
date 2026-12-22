@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useI18n } from '../context/I18nContext';
 import { EmptyState, PageHeader, StatCard, StatusBadge } from '../components/UI';
 import { HorizontalBarChart, RevenueTrendChart } from '../components/Charts';
 import {
@@ -45,6 +46,7 @@ import {
 
 export const DashboardPage: React.FC = () => {
   const { business, config, products, sales, saveSettings } = useApp();
+  const { t } = useI18n();
   const navigate = useNavigate();
 
   const currency = business?.settings.currency ?? 'INR';
@@ -160,7 +162,7 @@ export const DashboardPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`Overview — ${business.shopName}`}
+        title={`${t('dash_overview')} — ${business.shopName}`}
         subtitle={`${config.label} · ${config.tagline}`}
         badge={
           <span className="v-badge bg-emerald-soft text-emerald-hover border border-emerald-brand/20">
@@ -171,11 +173,11 @@ export const DashboardPage: React.FC = () => {
           <>
             <Link to="/inventory?action=add" className="v-btn-secondary">
               <Plus className="h-4 w-4" />
-              Add {config.productNoun}
+              {t('common_add')} {config.productNoun}
             </Link>
             <Link to="/sales?action=new" className="v-btn-primary">
               <ShoppingCart className="h-4 w-4" />
-              New Sale
+              {t('dash_new_sale')}
             </Link>
           </>
         }
@@ -245,7 +247,7 @@ export const DashboardPage: React.FC = () => {
           </div>
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-mint/85">
-              What Needs Attention
+              {t('dash_attention')}
             </p>
             <p className="mt-1 text-sm sm:text-base font-medium text-white leading-snug">
               {analytics.attention}
@@ -258,14 +260,14 @@ export const DashboardPage: React.FC = () => {
           className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-brand px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-hover transition-colors shrink-0"
         >
           <RefreshCw className="h-3.5 w-3.5" />
-          Plan Restock ({analytics.reorderCount})
+          {t('dash_plan_restock')} ({analytics.reorderCount})
         </button>
       </div>
 
       {/* Adaptive KPI Row */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          label="Today's Revenue"
+          label={t('dash_today_revenue')}
           value={formatCurrency(analytics.todayRevenue, currency)}
           sublabel={`${analytics.todayTxCount} transaction(s) today`}
           icon={<IndianRupee className="h-5 w-5" />}
@@ -357,7 +359,7 @@ export const DashboardPage: React.FC = () => {
         <div className="lg:col-span-8 v-card p-5">
           <div className="flex items-center justify-between gap-3 mb-4">
             <div>
-              <h2 className="text-base font-bold text-forest">Revenue Trend (Last 14 Days)</h2>
+              <h2 className="text-base font-bold text-forest">{t('dash_revenue_trend')}</h2>
               <p className="text-xs text-slate-brand">Live totals computed from recorded sales</p>
             </div>
             <Link
@@ -375,7 +377,7 @@ export const DashboardPage: React.FC = () => {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-base font-bold text-forest">
-                {config.supportsVariants ? 'Best-Selling Designs' : 'Top-Selling Products'}
+                {config.supportsVariants ? 'Best-Selling Designs' : t('dash_top_selling')}
               </h2>
               <p className="text-xs text-slate-brand">Last 30 days by units sold</p>
             </div>
@@ -812,7 +814,7 @@ export const DashboardPage: React.FC = () => {
       <div className="v-card overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-border">
           <div>
-            <h2 className="text-base font-bold text-forest">Recent Sales</h2>
+            <h2 className="text-base font-bold text-forest">{t('dash_recent_sales')}</h2>
             <p className="text-xs text-slate-brand">Latest recorded transactions</p>
           </div>
           <Link to="/sales" className="text-xs font-semibold text-emerald-brand hover:underline">

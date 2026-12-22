@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
+import { useI18n } from '../context/I18nContext';
 import { EmptyState, Modal, PageHeader } from '../components/UI';
 import { PaymentMethod, Sale } from '../types';
 import { formatCurrency, formatDate, formatDateTime, generateId } from '../utils/format';
@@ -29,6 +30,7 @@ interface DraftLine {
 export const SalesPage: React.FC = () => {
   const { business, config, products, sales, createSale } = useApp();
   const toast = useToast();
+  const { t } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [search, setSearch] = useState('');
@@ -260,7 +262,7 @@ export const SalesPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Sales"
+        title={t('page_sales_title')}
         subtitle={`${filteredSales.length} transaction(s) · Total ${formatCurrency(filteredTotal, currency)}`}
         actions={
           <button
@@ -270,7 +272,7 @@ export const SalesPage: React.FC = () => {
             className="v-btn-primary"
           >
             <Plus className="h-4 w-4" />
-            New Sale
+            {t('dash_new_sale')}
           </button>
         }
       />

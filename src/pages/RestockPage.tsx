@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { RefreshCw, CheckCircle2, Info, ArrowRight, Plus, Loader2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
+import { useI18n } from '../context/I18nContext';
 import { EmptyState, Modal, PageHeader, StatCard } from '../components/UI';
 import { ReorderRecommendation } from '../types';
 import { computeReorderRecommendations } from '../utils/intelligence';
@@ -11,6 +12,7 @@ import { formatCurrency, offsetYMD, todayYMD } from '../utils/format';
 export const RestockPage: React.FC = () => {
   const { business, config, products, sales, adjustStock, addBatch } = useApp();
   const toast = useToast();
+  const { t } = useI18n();
 
   const [periodDays, setPeriodDays] = useState(14);
   const [restockTarget, setRestockTarget] = useState<ReorderRecommendation | null>(null);
@@ -91,7 +93,7 @@ export const RestockPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Restock Planner"
+        title={t('page_restock_title')}
         subtitle={`Smart Reorder Assistant · Target coverage: ${coverDays} days (editable in Settings)`}
         actions={
           <>

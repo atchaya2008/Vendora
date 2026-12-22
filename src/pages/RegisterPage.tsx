@@ -128,7 +128,7 @@ export const RegisterPage: React.FC = () => {
               <span className="flex h-6 w-6 items-center justify-center rounded-md bg-forest text-xs font-bold text-mint">
                 1
               </span>
-              <h2 className="text-base font-bold text-forest">Select your business type</h2>
+              <h2 className="text-base font-bold text-forest">{t('auth_select_business')}</h2>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -183,13 +183,13 @@ export const RegisterPage: React.FC = () => {
               <span className="flex h-6 w-6 items-center justify-center rounded-md bg-forest text-xs font-bold text-mint">
                 2
               </span>
-              <h2 className="text-base font-bold text-forest">Owner &amp; shop details</h2>
+              <h2 className="text-base font-bold text-forest">{t('auth_owner_details')}</h2>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="v-label">
-                  Owner Name *
+                  {t('auth_owner_name')} *
                 </label>
                 <input
                   id="name"
@@ -202,7 +202,7 @@ export const RegisterPage: React.FC = () => {
 
               <div>
                 <label htmlFor="shopName" className="v-label">
-                  Business / Shop Name *
+                  {t('auth_shop_name')} *
                 </label>
                 <input
                   id="shopName"
@@ -217,7 +217,7 @@ export const RegisterPage: React.FC = () => {
 
               <div>
                 <label htmlFor="email" className="v-label">
-                  Email Address *
+                  {t('auth_email')} *
                 </label>
                 <input
                   id="email"
@@ -231,7 +231,7 @@ export const RegisterPage: React.FC = () => {
 
               <div>
                 <label htmlFor="contactNumber" className="v-label">
-                  Contact Number (Optional)
+                  {t('auth_contact_number')}
                 </label>
                 <input
                   id="contactNumber"
@@ -243,7 +243,7 @@ export const RegisterPage: React.FC = () => {
 
               <div>
                 <label htmlFor="password" className="v-label">
-                  Password *
+                  {t('auth_password')} *
                 </label>
                 <input
                   id="password"
@@ -259,7 +259,7 @@ export const RegisterPage: React.FC = () => {
 
               <div>
                 <label htmlFor="confirmPassword" className="v-label">
-                  Confirm Password *
+                  {t('auth_confirm_password')} *
                 </label>
                 <input
                   id="confirmPassword"
@@ -294,7 +294,7 @@ export const RegisterPage: React.FC = () => {
                   </>
                 ) : (
                   <>
-                    Launch My Workspace
+                    {t('auth_launch_workspace')}
                     <ArrowRight className="h-4 w-4" />
                   </>
                 )}

@@ -311,7 +311,7 @@ export const InventoryPage: React.FC = () => {
             className="v-btn-primary"
           >
             <Plus className="h-4 w-4" />
-            Add {config.productNoun}
+            {t('common_add')} {config.productNoun}
           </button>
         }
       />
@@ -335,7 +335,7 @@ export const InventoryPage: React.FC = () => {
             className="v-input"
             aria-label="Filter by category"
           >
-            <option value="all">All Categories</option>
+            <option value="all">{t('common_all_categories')}</option>
             {config.categories.map((c) => (
               <option key={c} value={c}>
                 {c}
@@ -349,14 +349,14 @@ export const InventoryPage: React.FC = () => {
             className="v-input"
             aria-label="Filter by stock status"
           >
-            <option value="all">All Statuses</option>
-            <option value="in_stock">In Stock</option>
-            <option value="low_stock">Low Stock</option>
-            <option value="out_of_stock">Out of Stock</option>
+            <option value="all">{t('common_all_statuses')}</option>
+            <option value="in_stock">{t('status_in_stock')}</option>
+            <option value="low_stock">{t('status_low_stock')}</option>
+            <option value="out_of_stock">{t('status_out_of_stock')}</option>
             {config.supportsExpiry && (
               <>
-                <option value="expiring_soon">Expiring Soon</option>
-                <option value="expired">Expired</option>
+                <option value="expiring_soon">{t('status_expiring_soon')}</option>
+                <option value="expired">{t('status_expired')}</option>
               </>
             )}
           </select>
@@ -467,17 +467,17 @@ export const InventoryPage: React.FC = () => {
                     <th className="pl-4 pr-1 py-3 w-8" />
                   )}
                   <th className="px-4 py-3">{config.productNoun}</th>
-                  <th className="px-4 py-3">Category</th>
+                  <th className="px-4 py-3">{t('common_category')}</th>
                   {config.supportsSeasons && <th className="px-4 py-3">Season</th>}
                   {config.type === 'grocery' && <th className="px-4 py-3">Expiry</th>}
                   {config.supportsVariants && <th className="px-4 py-3 text-center">Variants</th>}
                   {config.supportsBatches && <th className="px-4 py-3 text-center">Batches</th>}
-                  <th className="px-4 py-3 text-right">Price</th>
+                  <th className="px-4 py-3 text-right">{t('common_price')}</th>
                   <th className="px-4 py-3 text-right">
-                    {config.supportsBatches ? 'Eligible Stock' : 'Stock'}
+                    {config.supportsBatches ? 'Eligible Stock' : t('common_stock')}
                   </th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
+                  <th className="px-4 py-3">{t('common_status')}</th>
+                  <th className="px-4 py-3 text-right">{t('common_actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-border/70">

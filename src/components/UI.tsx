@@ -2,16 +2,25 @@ import React, { useEffect } from 'react';
 import { X, AlertTriangle, Loader2 } from 'lucide-react';
 import { InventoryStatus } from '../types';
 import { getInventoryStatusMeta } from '../utils/inventory';
+import { useI18n } from '../context/I18nContext';
 
 export const StatusBadge: React.FC<{ status: InventoryStatus; labelOverride?: string }> = ({
   status,
   labelOverride,
 }) => {
   const meta = getInventoryStatusMeta(status);
+  const { t } = useI18n();
+  const translatedLabel = {
+    in_stock: t('status_in_stock'),
+    low_stock: t('status_low_stock'),
+    out_of_stock: t('status_out_of_stock'),
+    expiring_soon: t('status_expiring_soon'),
+    expired: t('status_expired'),
+  }[status];
   return (
     <span className={`v-badge ${meta.className}`}>
       <span className={`h-1.5 w-1.5 rounded-full ${meta.dotColor}`} />
-      {labelOverride ?? meta.label}
+      {labelOverride ?? translatedLabel}
     </span>
   );
 };

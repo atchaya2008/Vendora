@@ -330,14 +330,14 @@ export const SalesPage: React.FC = () => {
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-ivory/75 border-b border-slate-border text-left text-xs font-semibold uppercase tracking-wider text-slate-light">
-                  <th className="px-5 py-3">Invoice</th>
-                  <th className="px-4 py-3">Date &amp; Time</th>
-                  <th className="px-4 py-3">Customer</th>
-                  <th className="px-4 py-3">Items</th>
-                  <th className="px-4 py-3">Payment</th>
-                  <th className="px-4 py-3 text-right">Discount</th>
-                  <th className="px-4 py-3 text-right">Total</th>
-                  <th className="px-5 py-3 text-right">Details</th>
+                  <th className="px-5 py-3">{t('common_invoice')}</th>
+                  <th className="px-4 py-3">{t('common_date_time')}</th>
+                  <th className="px-4 py-3">{t('common_customer')}</th>
+                  <th className="px-4 py-3">{t('common_items')}</th>
+                  <th className="px-4 py-3">{t('common_payment')}</th>
+                  <th className="px-4 py-3 text-right">{t('common_discount')}</th>
+                  <th className="px-4 py-3 text-right">{t('common_total')}</th>
+                  <th className="px-5 py-3 text-right">{t('common_actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-border/70">

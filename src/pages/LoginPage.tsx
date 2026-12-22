@@ -92,7 +92,7 @@ export const LoginPage: React.FC = () => {
           <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
             <div>
               <label htmlFor="email" className="v-label">
-                Email Address
+                {t('auth_email')}
               </label>
               <input
                 id="email"
@@ -106,7 +106,7 @@ export const LoginPage: React.FC = () => {
 
             <div>
               <label htmlFor="password" className="v-label">
-                Password
+                {t('auth_password')}
               </label>
               <input
                 id="password"
@@ -158,7 +158,7 @@ export const LoginPage: React.FC = () => {
               </div>
               <div>
                 <h2 className="text-base font-bold text-forest">
-                  Instant Demo Workspaces
+                  {t('auth_demo_workspaces')}
                 </h2>
                 <p className="text-xs text-slate-brand">
                   {mode === 'demo'

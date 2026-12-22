@@ -132,7 +132,7 @@ export const SettingsPage: React.FC = () => {
 
       <form onSubmit={handleSave} className="v-card p-6 space-y-6">
         <div>
-          <h2 className="text-base font-bold text-forest mb-4">Shop &amp; Owner Profile</h2>
+          <h2 className="text-base font-bold text-forest mb-4">{t('settings_shop_profile')}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="v-label">Shop / Business Name</label>
@@ -171,7 +171,7 @@ export const SettingsPage: React.FC = () => {
         <div className="border-t border-slate-border pt-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
             <h2 className="text-base font-bold text-forest">
-              Currency &amp; Intelligence Preferences
+              {t('settings_preferences')}
             </h2>
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold text-slate-brand">{t('common_language')}:</span>
@@ -251,7 +251,7 @@ export const SettingsPage: React.FC = () => {
       {/* Account & Demo Data Management */}
       <div className="v-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-sm font-bold text-forest">Account &amp; Workspace Actions</h2>
+          <h2 className="text-sm font-bold text-forest">{t('settings_account_actions')}</h2>
           <p className="mt-0.5 text-xs text-slate-brand">
             {isSeedDemo
               ? 'Reset this sample demo profile back to its original seeded products and sales.'
@@ -266,12 +266,12 @@ export const SettingsPage: React.FC = () => {
               className="v-btn-secondary text-xs"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              Reset Demo Data
+              {t('settings_reset_demo')}
             </button>
           )}
           <button type="button" onClick={handleLogout} className="v-btn-danger text-xs">
             <LogOut className="h-3.5 w-3.5" />
-            Sign Out
+            {t('nav_sign_out')}
           </button>
         </div>
       </div>

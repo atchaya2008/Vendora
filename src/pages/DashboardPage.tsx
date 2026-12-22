@@ -298,7 +298,7 @@ export const DashboardPage: React.FC = () => {
           />
         ) : (
           <StatCard
-            label="Low / Out of Stock"
+            label={t('dash_low_out')}
             value={analytics.lowStockCount + analytics.outOfStockCount}
             sublabel={`${analytics.outOfStockCount} out of stock · ${analytics.lowStockCount} low`}
             icon={<AlertTriangle className="h-5 w-5" />}
@@ -330,7 +330,7 @@ export const DashboardPage: React.FC = () => {
           />
         ) : config.supportsExpiry ? (
           <StatCard
-            label="Expiry Watch"
+            label={t('dash_expiry_watch')}
             value={analytics.groceryExpiring.length}
             sublabel={`${analytics.groceryExpiring.filter((g) => g.daysLeft < 0).length} expired · within ${expiryDays}d`}
             icon={<CalendarClock className="h-5 w-5" />}
@@ -345,7 +345,7 @@ export const DashboardPage: React.FC = () => {
           />
         ) : (
           <StatCard
-            label="Units Sold (14d)"
+            label={t('dash_units_sold_14d')}
             value={analytics.unitsSold14}
             sublabel={`Across ${filterSalesInRange(sales, 14).length} transactions`}
             icon={<ShoppingBag className="h-5 w-5" />}
@@ -431,7 +431,7 @@ export const DashboardPage: React.FC = () => {
             <div className="v-card p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-base font-bold text-forest">Expiry Watch</h2>
+                  <h2 className="text-base font-bold text-forest">{t('dash_expiry_watch')}</h2>
                   <p className="text-xs text-slate-brand">
                     Expired &amp; items nearing expiry ({expiryDays}d window)
                   </p>
@@ -478,7 +478,7 @@ export const DashboardPage: React.FC = () => {
             <div className="v-card p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-base font-bold text-forest">Stockout Radar</h2>
+                  <h2 className="text-base font-bold text-forest">{t('dash_stockout_radar')}</h2>
                   <p className="text-xs text-slate-brand">
                     Estimated days remaining based on 14-day velocity
                   </p>
@@ -535,7 +535,7 @@ export const DashboardPage: React.FC = () => {
             <div className="v-card p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-base font-bold text-forest">Seasonal Demand Insights</h2>
+                  <h2 className="text-base font-bold text-forest">{t('dash_seasonal_demand')}</h2>
                   <p className="text-xs text-slate-brand">
                     Current 14 days vs prior 14 days (requires historical sales)
                   </p>
@@ -585,7 +585,7 @@ export const DashboardPage: React.FC = () => {
             <div className="v-card p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-base font-bold text-forest">Slow-Moving Stock</h2>
+                  <h2 className="text-base font-bold text-forest">{t('dash_slow_moving')}</h2>
                   <p className="text-xs text-slate-brand">
                     Low sales over the last {slowDays} days (new items excluded)
                   </p>
@@ -630,7 +630,7 @@ export const DashboardPage: React.FC = () => {
             <div className="v-card p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-base font-bold text-forest">Popular Sizes</h2>
+                  <h2 className="text-base font-bold text-forest">{t('dash_popular_sizes')}</h2>
                   <p className="text-xs text-slate-brand">Units sold by size over the last 30 days</p>
                 </div>
                 <Link to="/insights" className="text-xs font-semibold text-emerald-brand hover:underline">
@@ -656,7 +656,7 @@ export const DashboardPage: React.FC = () => {
             <div className="v-card p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-base font-bold text-forest">Variant Stock Watch</h2>
+                  <h2 className="text-base font-bold text-forest">{t('dash_variant_watch')}</h2>
                   <p className="text-xs text-slate-brand">
                     Specific size &amp; color combinations needing replenishment
                   </p>
@@ -704,7 +704,7 @@ export const DashboardPage: React.FC = () => {
             <div className="v-card p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-base font-bold text-forest">Batch Expiry Watch</h2>
+                  <h2 className="text-base font-bold text-forest">{t('dash_batch_expiry')}</h2>
                   <p className="text-xs text-slate-brand">
                     Expired batches are automatically blocked from sale
                   </p>
@@ -758,7 +758,7 @@ export const DashboardPage: React.FC = () => {
             <div className="v-card p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-base font-bold text-forest">Batch Inventory Summary</h2>
+                  <h2 className="text-base font-bold text-forest">{t('dash_batch_summary')}</h2>
                   <p className="text-xs text-slate-brand">
                     Earliest-expiry-first (FEFO) eligible stock
                   </p>
@@ -818,7 +818,7 @@ export const DashboardPage: React.FC = () => {
             <p className="text-xs text-slate-brand">Latest recorded transactions</p>
           </div>
           <Link to="/sales" className="text-xs font-semibold text-emerald-brand hover:underline">
-            View all sales
+            {t('dash_view_all_sales')}
           </Link>
         </div>
         {sales.length === 0 ? (
@@ -837,11 +837,11 @@ export const DashboardPage: React.FC = () => {
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-ivory/70 border-b border-slate-border text-left text-xs font-semibold uppercase tracking-wider text-slate-light">
-                  <th className="px-5 py-3">Invoice</th>
-                  <th className="px-4 py-3">Date &amp; Time</th>
-                  <th className="px-4 py-3">Items</th>
-                  <th className="px-4 py-3">Payment</th>
-                  <th className="px-5 py-3 text-right">Total</th>
+                  <th className="px-5 py-3">{t('common_invoice')}</th>
+                  <th className="px-4 py-3">{t('common_date_time')}</th>
+                  <th className="px-4 py-3">{t('common_items')}</th>
+                  <th className="px-4 py-3">{t('common_payment')}</th>
+                  <th className="px-5 py-3 text-right">{t('common_total')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-border/70">

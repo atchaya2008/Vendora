@@ -127,21 +127,21 @@ export const RestockPage: React.FC = () => {
 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard
-          label="Items to Reorder"
+          label={t('restock_items_count')}
           value={recs.length}
           sublabel={config.supportsVariants ? 'Variant-level SKUs' : config.productNounPlural}
           icon={<RefreshCw className="h-5 w-5" />}
           tone={recs.length > 0 ? 'amber' : 'emerald'}
         />
         <StatCard
-          label="Critical Priority"
+          label={t('restock_critical')}
           value={criticalCount}
           sublabel="Out of stock or ≤ 4 days left"
           icon={<ArrowRight className="h-5 w-5" />}
           tone={criticalCount > 0 ? 'danger' : 'default'}
         />
         <StatCard
-          label="Est. Purchase Budget"
+          label={t('restock_budget')}
           value={formatCurrency(totalCost, currency)}
           sublabel="Based on stored purchase costs"
           icon={<Plus className="h-5 w-5" />}

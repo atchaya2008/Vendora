@@ -183,7 +183,7 @@ export const LandingPage: React.FC = () => {
               Business Configuration Architecture
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-forest">
-              Try any of our four specialized workspaces
+              {t('landing_try_title')}
             </h2>
             <p className="mt-2 text-sm text-slate-brand">
               Each demo workspace comes pre-seeded with realistic INR inventory and historical sales
@@ -226,7 +226,7 @@ export const LandingPage: React.FC = () => {
                     onClick={() => handleLaunchDemo(b.type)}
                     className="w-full v-btn-secondary justify-between text-xs font-semibold hover:border-emerald-brand hover:text-emerald-hover"
                   >
-                    <span>Launch {b.shortLabel} Demo</span>
+                    <span>{t('landing_launch_demo')} ({b.shortLabel})</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>

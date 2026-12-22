@@ -140,26 +140,26 @@ export const ReportsPage: React.FC = () => {
       {/* Revenue summary cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          label="Daily Revenue"
+          label={t('reports_daily')}
           value={formatCurrency(stats.todayRev, currency)}
           sublabel="Today"
           icon={<IndianRupee className="h-5 w-5" />}
           tone="emerald"
         />
         <StatCard
-          label="Weekly Revenue"
+          label={t('reports_weekly')}
           value={formatCurrency(stats.weekRev, currency)}
           sublabel="Last 7 days"
           icon={<TrendingUp className="h-5 w-5" />}
         />
         <StatCard
-          label="Monthly Revenue"
+          label={t('reports_monthly')}
           value={formatCurrency(stats.monthRev, currency)}
           sublabel="Last 30 days"
           icon={<ShoppingCart className="h-5 w-5" />}
         />
         <StatCard
-          label="Inventory Value (Cost)"
+          label={t('reports_inv_value')}
           value={formatCurrency(stats.invValue.costValue, currency)}
           sublabel={`Retail est: ${formatCurrency(stats.invValue.retailValue, currency)}`}
           icon={<Package className="h-5 w-5" />}
@@ -220,7 +220,7 @@ export const ReportsPage: React.FC = () => {
         <div className="v-card overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-border">
             <h2 className="text-base font-bold text-forest">
-              Low Stock &amp; Exception Report
+              {t('reports_low_stock_report')}
             </h2>
             <p className="text-xs text-slate-brand">
               {stats.lowOrOut.length} {config.productNounPlural.toLowerCase()} requiring attention

@@ -251,7 +251,7 @@ export const AppLayout: React.FC = () => {
                 type="text"
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
-                placeholder={`Search ${config.productNounPlural.toLowerCase()}, SKU, category...`}
+                placeholder={t('nav_search_placeholder')}
                 className="w-full rounded-lg border border-slate-border bg-ivory/60 py-2 pl-9 pr-3 text-sm text-forest placeholder:text-slate-light focus:border-emerald-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-brand/15"
               />
             </form>
@@ -323,7 +323,7 @@ export const AppLayout: React.FC = () => {
                 <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-xl border border-slate-border bg-white shadow-modal z-40 overflow-hidden">
                   <div className="flex items-center justify-between border-b border-slate-border px-4 py-3">
                     <span className="text-sm font-bold text-forest">
-                      Stock &amp; Expiry Alerts
+                      {t('nav_notifications')}
                     </span>
                     <span className="v-badge bg-ivory text-slate-brand border border-slate-border">
                       {alerts.length} total
@@ -417,7 +417,7 @@ export const AppLayout: React.FC = () => {
                     className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-forest hover:bg-ivory"
                   >
                     <Settings className="h-3.5 w-3.5 text-slate-brand" />
-                    Workspace Settings
+                    {t('nav_workspace_settings')}
                   </button>
                   <button
                     type="button"
@@ -425,7 +425,7 @@ export const AppLayout: React.FC = () => {
                     className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-danger hover:bg-danger-soft"
                   >
                     <LogOut className="h-3.5 w-3.5" />
-                    Sign Out
+                    {t('nav_sign_out')}
                   </button>
                 </div>
               )}

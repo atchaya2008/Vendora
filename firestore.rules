@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBusinessOwner(businessId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/businesses/$(businessId))
+        && get(/databases/$(database)/documents/businesses/$(businessId)).data.ownerId == request.auth.uid;
+    }
+
+    // User profile documents: strictly owned by the authenticated user.
+    // Prevents reassigning id or businessId to another user's workspace.
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.id == userId
+        && request.resource.data.businessId is string;
+      allow update: if isOwner(userId)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.businessId == resource.data.businessId;
+      allow delete: if false;
+    }
+
+    // Business documents: scoped to the business owner.
+    // Prevents reassigning ownership, id, or businessType after creation.
+    match /businesses/{businessId} {
+      allow read: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.id == businessId;
+      allow update: if isSignedIn()
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.businessType == resource.data.businessType;
+      allow delete: if false;
+
+      // Products subcollection
+      match /products/{productId} {
+        allow read, delete: if isBusinessOwner(businessId);
+        allow create, update: if isBusinessOwner(businessId)
+          && request.resource.data.businessId == businessId;
+
+        // Optional nested boutique variants or pharmacy batches
+        match /variants/{variantId} {
+          allow read, create, update, delete: if isBusinessOwner(businessId);
+        }
+        match /batches/{batchId} {
+          allow read, create, update, delete: if isBusinessOwner(businessId);
+        }
+      }
+
+      // Sales subcollection: immutable once created (audit integrity)
+      match /sales/{saleId} {
+        allow read: if isBusinessOwner(businessId);
+        allow create: if isBusinessOwner(businessId)
+          && request.resource.data.businessId == businessId;
+        allow update, delete: if false;
+      }
+
+      // Stock movements subcollection: append-only ledger
+      match /stockMovements/{movementId} {
+        allow read: if isBusinessOwner(businessId);
+        allow create: if isBusinessOwner(businessId)
+          && request.resource.data.businessId == businessId;
+        allow update, delete: if false;
+      }
+    }
+
+    // Default deny for everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+    background-color: #F7F8F3;
+    color: #142B25;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #F7F8F3;
+    color: #142B25;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #23966B;
+    outline-offset: 2px;
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #CBD3C7;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9FB09E;
+  }
+}
+
+@layer components {
+  .v-card {
+    @apply bg-white border border-slate-border rounded-xl shadow-card;
+  }
+
+  .v-card-interactive {
+    @apply bg-white border border-slate-border rounded-xl shadow-card transition-all duration-150 hover:shadow-card-hover hover:border-[#CFD6C9];
+  }
+
+  .v-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-brand px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-emerald-hover disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .v-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-border bg-white px-4 py-2 text-sm font-medium text-forest transition-colors hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .v-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-danger px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#c54444] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .v-input {
+    @apply w-full rounded-lg border border-slate-border bg-white px-3 py-2 text-sm text-forest placeholder:text-slate-light transition-colors focus:border-emerald-brand focus:outline-none focus:ring-2 focus:ring-emerald-brand/15;
+  }
+
+  .v-label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-slate-brand mb-1.5;
+  }
+
+  .v-badge {
+    @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.toast-enter {
+  animation: slideInRight 0.2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}

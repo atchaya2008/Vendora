@@ -359,8 +359,8 @@ export const DashboardPage: React.FC = () => {
         <div className="lg:col-span-8 v-card p-5">
           <div className="flex items-center justify-between gap-3 mb-4">
             <div>
-              <h2 className="text-base font-bold text-forest">{t('dash_revenue_trend')}</h2>
-              <p className="text-xs text-slate-brand">Live totals computed from recorded sales</p>
+              <h2 className="text-base font-bold text-forest dark:text-white">{t('dash_revenue_trend')}</h2>
+              <p className="text-xs text-slate-brand dark:text-mint/70">Live totals computed from recorded sales</p>
             </div>
             <Link
               to="/reports"
@@ -376,10 +376,10 @@ export const DashboardPage: React.FC = () => {
         <div className="lg:col-span-4 v-card p-5 flex flex-col">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h2 className="text-base font-bold text-forest">
+              <h2 className="text-base font-bold text-forest dark:text-white">
                 {config.supportsVariants ? 'Best-Selling Designs' : t('dash_top_selling')}
               </h2>
-              <p className="text-xs text-slate-brand">Last 30 days by units sold</p>
+              <p className="text-xs text-slate-brand dark:text-mint/70">Last 30 days by units sold</p>
             </div>
             <Link to="/insights" className="text-xs font-semibold text-emerald-brand hover:underline">
               Insights
@@ -814,8 +814,8 @@ export const DashboardPage: React.FC = () => {
       <div className="v-card overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-border">
           <div>
-            <h2 className="text-base font-bold text-forest">{t('dash_recent_sales')}</h2>
-            <p className="text-xs text-slate-brand">Latest recorded transactions</p>
+            <h2 className="text-base font-bold text-forest dark:text-white">{t('dash_recent_sales')}</h2>
+            <p className="text-xs text-slate-brand dark:text-mint/70">Latest recorded transactions</p>
           </div>
           <Link to="/sales" className="text-xs font-semibold text-emerald-brand hover:underline">
             {t('dash_view_all_sales')}

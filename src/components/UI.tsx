@@ -61,14 +61,14 @@ export const StatCard: React.FC<StatCardProps> = ({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-brand">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-brand dark:text-mint/75">
             {label}
           </p>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-forest tabular-nums">
+          <p className="mt-2 text-2xl font-bold tracking-tight text-forest dark:text-white tabular-nums">
             {value}
           </p>
           {sublabel && (
-            <p className="mt-1 text-xs text-slate-light truncate">{sublabel}</p>
+            <p className="mt-1 text-xs text-slate-light dark:text-mint/60 truncate">{sublabel}</p>
           )}
         </div>
         <div
@@ -90,10 +90,10 @@ export const PageHeader: React.FC<{
   <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-6">
     <div>
       <div className="flex items-center gap-2.5 flex-wrap">
-        <h1 className="text-2xl font-bold tracking-tight text-forest">{title}</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-forest dark:text-white">{title}</h1>
         {badge}
       </div>
-      {subtitle && <p className="mt-1 text-sm text-slate-brand">{subtitle}</p>}
+      {subtitle && <p className="mt-1 text-sm text-slate-brand dark:text-mint/75">{subtitle}</p>}
     </div>
     {actions && <div className="flex items-center gap-2.5 flex-wrap">{actions}</div>}
   </div>
@@ -154,12 +154,12 @@ export const Modal: React.FC<{
         aria-hidden="true"
       />
       <div
-        className={`relative z-10 w-full ${widthClass} max-h-[90vh] flex flex-col rounded-2xl border border-slate-border bg-white shadow-modal fade-in`}
+        className={`relative z-10 w-full ${widthClass} max-h-[90vh] flex flex-col rounded-2xl border border-slate-border dark:border-white/15 bg-white dark:bg-forest shadow-modal fade-in`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-border px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-border dark:border-white/10 px-6 py-4">
           <div className="min-w-0">
-            <h2 className="text-lg font-bold text-forest truncate">{title}</h2>
-            {subtitle && <p className="mt-0.5 text-xs text-slate-brand">{subtitle}</p>}
+            <h2 className="text-lg font-bold text-forest dark:text-white truncate">{title}</h2>
+            {subtitle && <p className="mt-0.5 text-xs text-slate-brand dark:text-mint/75">{subtitle}</p>}
           </div>
           <button
             type="button"

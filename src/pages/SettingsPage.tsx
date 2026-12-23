@@ -99,11 +99,11 @@ export const SettingsPage: React.FC = () => {
             <BusinessIcon type={business.businessType} className="h-6 w-6" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-light">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-light dark:text-mint/65">
               Workspace Configuration
             </p>
-            <p className="text-base font-bold text-forest">{config.label}</p>
-            <p className="text-xs text-slate-brand">{config.description}</p>
+            <p className="text-base font-bold text-forest dark:text-white">{config.label}</p>
+            <p className="text-xs text-slate-brand dark:text-mint/75">{config.description}</p>
           </div>
         </div>
         <span
@@ -129,7 +129,7 @@ export const SettingsPage: React.FC = () => {
 
       <form onSubmit={handleSave} className="v-card p-6 space-y-6">
         <div>
-          <h2 className="text-base font-bold text-forest mb-4">{t('settings_shop_profile')}</h2>
+          <h2 className="text-base font-bold text-forest dark:text-white mb-4">{t('settings_shop_profile')}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="v-label">Shop / Business Name</label>
@@ -167,7 +167,7 @@ export const SettingsPage: React.FC = () => {
 
         <div className="border-t border-slate-border pt-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-            <h2 className="text-base font-bold text-forest">
+            <h2 className="text-base font-bold text-forest dark:text-white">
               {t('settings_preferences')}
             </h2>
             <div className="flex items-center gap-3 flex-wrap">
@@ -256,8 +256,8 @@ export const SettingsPage: React.FC = () => {
       {/* Account & Demo Data Management */}
       <div className="v-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-sm font-bold text-forest">{t('settings_account_actions')}</h2>
-          <p className="mt-0.5 text-xs text-slate-brand">
+          <h2 className="text-sm font-bold text-forest dark:text-white">{t('settings_account_actions')}</h2>
+          <p className="mt-0.5 text-xs text-slate-brand dark:text-mint/75">
             Send live stock &amp; expiry alerts to your WhatsApp or sign out safely.
           </p>
         </div>

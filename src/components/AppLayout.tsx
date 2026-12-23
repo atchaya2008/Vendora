@@ -175,7 +175,7 @@ export const AppLayout: React.FC = () => {
   );
 
   return (
-    <div className="flex min-h-screen bg-ivory">
+    <div className="flex min-h-screen bg-ivory dark:bg-forest-dark text-forest dark:text-white transition-colors duration-200">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col z-30">
         {sidebarContent}
@@ -197,12 +197,12 @@ export const AppLayout: React.FC = () => {
       {/* Main Content Area */}
       <div className="flex flex-1 flex-col lg:pl-64 min-w-0">
         {/* Top Navbar */}
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-border bg-white/95 px-4 sm:px-6 backdrop-blur-sm">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-border dark:border-white/10 bg-white/95 dark:bg-forest/95 px-4 sm:px-6 backdrop-blur-sm transition-colors duration-200">
           <div className="flex items-center gap-3 flex-1 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg p-2 text-forest hover:bg-ivory lg:hidden"
+              className="rounded-lg p-2 text-forest dark:text-white hover:bg-ivory dark:hover:bg-forest-light lg:hidden"
               aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5" />
@@ -212,13 +212,13 @@ export const AppLayout: React.FC = () => {
               onSubmit={handleGlobalSearchSubmit}
               className="relative flex-1 max-w-md hidden sm:block"
             >
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-light" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-light dark:text-mint/60" />
               <input
                 type="text"
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 placeholder={t('nav_search_placeholder')}
-                className="w-full rounded-lg border border-slate-border bg-ivory/60 py-2 pl-9 pr-3 text-sm text-forest placeholder:text-slate-light focus:border-emerald-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-brand/15"
+                className="w-full rounded-lg border border-slate-border dark:border-white/15 bg-ivory/60 dark:bg-forest-light py-2 pl-9 pr-3 text-sm text-forest dark:text-white placeholder:text-slate-light dark:placeholder:text-mint/50 focus:border-emerald-brand focus:bg-white dark:focus:bg-forest-light focus:outline-none focus:ring-2 focus:ring-emerald-brand/15"
               />
             </form>
           </div>
@@ -232,7 +232,7 @@ export const AppLayout: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setAlertsOpen((v) => !v)}
-                className="relative rounded-lg border border-slate-border bg-white p-2 text-slate-brand hover:bg-ivory hover:text-forest transition-colors"
+                className="relative rounded-lg border border-slate-border dark:border-white/15 bg-white dark:bg-forest-light p-2 text-slate-brand dark:text-mint hover:bg-ivory dark:hover:bg-forest-muted hover:text-forest transition-colors"
                 aria-label="Open notifications"
               >
                 <Bell className="h-4.5 w-4.5" />
@@ -307,9 +307,9 @@ export const AppLayout: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setProfileOpen((v) => !v)}
-                className="flex items-center gap-2 rounded-lg border border-slate-border bg-white px-2.5 py-1.5 hover:bg-ivory transition-colors"
+                className="flex items-center gap-2 rounded-lg border border-slate-border dark:border-white/15 bg-white dark:bg-forest-light px-2.5 py-1.5 hover:bg-ivory dark:hover:bg-forest-muted transition-colors"
               >
-                <div className="flex h-7 w-7 items-center justify-center rounded-md bg-forest text-xs font-bold text-mint">
+                <div className="flex h-7 w-7 items-center justify-center rounded-md bg-forest dark:bg-emerald-brand text-xs font-bold text-mint dark:text-white">
                   {user.name
                     .split(' ')
                     .map((n) => n[0])
@@ -318,12 +318,12 @@ export const AppLayout: React.FC = () => {
                     .toUpperCase()}
                 </div>
                 <div className="hidden md:block text-left leading-tight">
-                  <p className="text-xs font-semibold text-forest max-w-[120px] truncate">
+                  <p className="text-xs font-semibold text-forest dark:text-white max-w-[120px] truncate">
                     {user.name}
                   </p>
-                  <p className="text-[10px] text-slate-light">{config.shortLabel}</p>
+                  <p className="text-[10px] text-slate-light dark:text-mint/70">{config.shortLabel}</p>
                 </div>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-light hidden md:block" />
+                <ChevronDown className="h-3.5 w-3.5 text-slate-light dark:text-mint/70 hidden md:block" />
               </button>
 
               {profileOpen && (

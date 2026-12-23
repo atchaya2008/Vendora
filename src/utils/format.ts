@@ -6,6 +6,11 @@ const CURRENCY_LOCALE: Record<CurrencyCode, string> = {
   USD: 'en-US',
   EUR: 'de-DE',
   GBP: 'en-GB',
+  AED: 'en-AE',
+  SGD: 'en-SG',
+  AUD: 'en-AU',
+  CAD: 'en-CA',
+  JPY: 'ja-JP',
 };
 
 const CURRENCY_SYMBOL: Record<CurrencyCode, string> = {
@@ -13,6 +18,11 @@ const CURRENCY_SYMBOL: Record<CurrencyCode, string> = {
   USD: '$',
   EUR: '€',
   GBP: '£',
+  AED: 'د.إ',
+  SGD: 'S$',
+  AUD: 'A$',
+  CAD: 'C$',
+  JPY: '¥',
 };
 
 export function formatCurrency(amount: number, currency: CurrencyCode = 'INR'): string {

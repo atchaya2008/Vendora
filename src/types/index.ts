@@ -1,6 +1,15 @@
-export type BusinessType = 'grocery' | 'stationery' | 'boutique' | 'pharmacy';
+export type BusinessType = string;
 
-export type CurrencyCode = 'INR' | 'USD' | 'EUR' | 'GBP';
+export type CurrencyCode =
+  | 'INR'
+  | 'USD'
+  | 'EUR'
+  | 'GBP'
+  | 'AED'
+  | 'SGD'
+  | 'AUD'
+  | 'CAD'
+  | 'JPY';
 
 export interface BusinessSettings {
   currency: CurrencyCode;
@@ -118,7 +127,7 @@ export interface SaleItem {
   seasonTag?: string;
 }
 
-export type PaymentMethod = 'cash' | 'upi' | 'card' | 'other';
+export type PaymentMethod = 'cash' | 'upi' | 'card' | 'bank_transfer' | 'wallet' | 'other';
 
 export interface Sale {
   id: string;

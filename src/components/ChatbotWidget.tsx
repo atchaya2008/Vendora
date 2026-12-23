@@ -8,7 +8,7 @@ interface ChatMsg {
   text: string;
 }
 
-const API_BASE = import.meta.env.VITE_BACKEND_URL || 'http://localhost:4000';
+const API_BASE = import.meta.env.VITE_BACKEND_URL || '';
 
 export const ChatbotWidget: React.FC = () => {
   const { business, products, sales, alerts } = useApp();

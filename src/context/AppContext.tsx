@@ -41,9 +41,7 @@ interface AppContextValue {
   // Auth & workspace
   register: (payload: ds.RegisterPayload) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
-  switchDemoBusiness: (type: BusinessType) => Promise<void>;
   logout: () => Promise<void>;
-  resetDemoData: () => Promise<void>;
   refreshData: () => Promise<void>;
   // Data mutations
   saveProduct: (
@@ -172,17 +170,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [loadDataFor]
   );
 
-  const switchDemoBusiness = useCallback(
-    async (type: BusinessType) => {
-      const session = await ds.openDemoWorkspace(type);
-      setUser(session.user);
-      setBusiness(session.business);
-      setGlobalSearch('');
-      await loadDataFor(session.business);
-    },
-    [loadDataFor]
-  );
-
   const logout = useCallback(async () => {
     await ds.logoutUser();
     setUser(null);
@@ -192,14 +179,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setStockMovements([]);
     setGlobalSearch('');
   }, []);
-
-  const resetDemoData = useCallback(async () => {
-    if (!business) return;
-    const session = await ds.resetDemoWorkspace(business.businessType);
-    setUser(session.user);
-    setBusiness(session.business);
-    await loadDataFor(session.business);
-  }, [business, loadDataFor]);
 
   const saveSettings = useCallback(
     async (
@@ -309,9 +288,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setGlobalSearch,
         register,
         login,
-        switchDemoBusiness,
         logout,
-        resetDemoData,
         refreshData,
         saveProduct,
         removeProduct,

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Save, LogOut, RotateCcw, Loader2, ShieldCheck, MessageCircle, Sparkles } from 'lucide-react';
+import { Save, LogOut, Loader2, ShieldCheck, MessageCircle, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useToast } from '../context/ToastContext';
 import { useI18n } from '../context/I18nContext';
@@ -11,7 +11,7 @@ import { ThemeToggle } from '../components/ThemeToggle';
 import { CurrencyCode } from '../types';
 
 export const SettingsPage: React.FC = () => {
-  const { user, business, config, mode, alerts, saveSettings, logout, resetDemoData } = useApp();
+  const { user, business, config, mode, alerts, saveSettings, logout } = useApp();
   const toast = useToast();
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -25,8 +25,6 @@ export const SettingsPage: React.FC = () => {
   const [expiryAlertDays, setExpiryAlertDays] = useState('14');
   const [slowMovingDays, setSlowMovingDays] = useState('14');
   const [saving, setSaving] = useState(false);
-  const [resetOpen, setResetOpen] = useState(false);
-  const [resetting, setResetting] = useState(false);
 
   useEffect(() => {
     if (!business) return;
@@ -41,8 +39,6 @@ export const SettingsPage: React.FC = () => {
   }, [business]);
 
   if (!business || !config || !user) return null;
-
-  const isSeedDemo = mode === 'demo' && business.id.startsWith('demo_biz_');
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,19 +64,6 @@ export const SettingsPage: React.FC = () => {
       toast.error('Failed to save', (err as Error).message);
     } finally {
       setSaving(false);
-    }
-  };
-
-  const handleResetDemo = async () => {
-    setResetting(true);
-    try {
-      await resetDemoData();
-      toast.success('Demo data reset', `Restored fresh sample records for ${config.label}.`);
-      setResetOpen(false);
-    } catch (err) {
-      toast.error('Reset failed', (err as Error).message);
-    } finally {
-      setResetting(false);
     }
   };
 
@@ -207,6 +190,11 @@ export const SettingsPage: React.FC = () => {
                 <option value="USD">USD ($)</option>
                 <option value="EUR">EUR (€)</option>
                 <option value="GBP">GBP (£)</option>
+                <option value="AED">AED (د.إ)</option>
+                <option value="SGD">SGD (S$)</option>
+                <option value="AUD">AUD (A$)</option>
+                <option value="CAD">CAD (C$)</option>
+                <option value="JPY">JPY (¥)</option>
               </select>
             </div>
             <div>
@@ -270,9 +258,7 @@ export const SettingsPage: React.FC = () => {
         <div>
           <h2 className="text-sm font-bold text-forest">{t('settings_account_actions')}</h2>
           <p className="mt-0.5 text-xs text-slate-brand">
-            {isSeedDemo
-              ? 'Reset this sample demo profile back to its original seeded products and sales.'
-              : 'Sign out of this Vendora session safely.'}
+            Send live stock &amp; expiry alerts to your WhatsApp or sign out safely.
           </p>
         </div>
         <div className="flex items-center gap-2.5 flex-wrap">
@@ -284,33 +270,12 @@ export const SettingsPage: React.FC = () => {
             <MessageCircle className="h-3.5 w-3.5 text-emerald-brand" />
             Send WhatsApp Alerts
           </button>
-          {isSeedDemo && (
-            <button
-              type="button"
-              onClick={() => setResetOpen(true)}
-              className="v-btn-secondary text-xs"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              {t('settings_reset_demo')}
-            </button>
-          )}
           <button type="button" onClick={handleLogout} className="v-btn-danger text-xs">
             <LogOut className="h-3.5 w-3.5" />
             {t('nav_sign_out')}
           </button>
         </div>
       </div>
-
-      <ConfirmDialog
-        open={resetOpen}
-        onClose={() => setResetOpen(false)}
-        onConfirm={handleResetDemo}
-        title={`Reset ${config.shortLabel} Demo Data?`}
-        description="This will restore the original sample products, variants/batches, and historical sales for this demo workspace. Other demo profiles are unaffected."
-        confirmLabel="Reset Data"
-        danger={false}
-        loading={resetting}
-      />
     </div>
   );
 };

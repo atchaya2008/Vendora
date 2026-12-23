@@ -31,7 +31,6 @@ import {
 } from '../types';
 import { auth, db, isFirebaseConfigured } from './firebase';
 import { getBusinessConfig } from '../config/businesses';
-import { buildSeedWorkspace } from '../data/seedData';
 import { generateId } from '../utils/format';
 import {
   getEligibleBatches,
@@ -159,49 +158,12 @@ interface StoredDemoAccount {
   passwordHash: string;
 }
 
-/**
- * Ensure all four demo workspaces exist in localStorage independently.
- */
-export function ensureDemoSeeded(forceType?: BusinessType): void {
-  const types: BusinessType[] = forceType
-    ? [forceType]
-    : ['grocery', 'stationery', 'boutique', 'pharmacy'];
-
-  const accounts = readJson<Record<string, StoredDemoAccount>>(USERS_KEY, {});
-  const businesses = readJson<Record<string, BusinessProfile>>(BUSINESSES_KEY, {});
-
-  let changedUsers = false;
-  let changedBiz = false;
-
-  for (const t of types) {
-    const bid = `demo_biz_${t}`;
-    const alreadyExists = Boolean(businesses[bid]) && Boolean(localStorage.getItem(productsKey(bid)));
-    if (forceType || !alreadyExists) {
-      const seed = buildSeedWorkspace(t);
-      accounts[seed.user.email.toLowerCase()] = {
-        user: seed.user,
-        passwordHash: simpleHash('demo1234'),
-      };
-      businesses[bid] = seed.business;
-      writeJson(productsKey(bid), seed.products);
-      writeJson(salesKey(bid), seed.sales);
-      writeJson(movementsKey(bid), seed.stockMovements);
-      changedUsers = true;
-      changedBiz = true;
-    }
-  }
-
-  if (changedUsers) writeJson(USERS_KEY, accounts);
-  if (changedBiz) writeJson(BUSINESSES_KEY, businesses);
-}
-
 export function getActiveMode(): 'firebase' | 'demo' {
   return isFirebaseConfigured && auth && db ? 'firebase' : 'demo';
 }
 
 export async function restoreSession(): Promise<AuthSession | null> {
   if (getActiveMode() === 'demo') {
-    ensureDemoSeeded();
     const sess = readJson<{ userId: string; businessId: string; email: string } | null>(
       SESSION_KEY,
       null
@@ -280,15 +242,14 @@ export async function registerUser(payload: RegisterPayload): Promise<AuthSessio
     }
   }
 
-  // Demo Mode localStorage registration
-  ensureDemoSeeded();
+  // Local storage registration
   const accounts = readJson<Record<string, StoredDemoAccount>>(USERS_KEY, {});
   if (accounts[email]) {
-    throw new Error('An account with this email already exists in Demo Mode. Please sign in instead.');
+    throw new Error('An account with this email already exists. Please sign in instead.');
   }
 
   const uid = generateId('usr');
-  const businessId = generateId(`biz_${payload.businessType}`);
+  const businessId = generateId('biz');
 
   const user: UserProfile = {
     id: uid,
@@ -348,11 +309,10 @@ export async function loginUser(emailRaw: string, password: string): Promise<Aut
     }
   }
 
-  ensureDemoSeeded();
   const accounts = readJson<Record<string, StoredDemoAccount>>(USERS_KEY, {});
   const acc = accounts[email];
   if (!acc || acc.passwordHash !== simpleHash(password)) {
-    throw new Error('Invalid email or password. Tip: Demo accounts use password "demo1234".');
+    throw new Error('Invalid email or password.');
   }
   const businesses = readJson<Record<string, BusinessProfile>>(BUSINESSES_KEY, {});
   const biz = businesses[acc.user.businessId];
@@ -362,37 +322,11 @@ export async function loginUser(emailRaw: string, password: string): Promise<Aut
   return { user: acc.user, business: biz, mode: 'demo' };
 }
 
-export async function openDemoWorkspace(businessType: BusinessType): Promise<AuthSession> {
-  ensureDemoSeeded();
-  const cfg = getBusinessConfig(businessType);
-  const email = cfg.demoEmail.toLowerCase();
-  const accounts = readJson<Record<string, StoredDemoAccount>>(USERS_KEY, {});
-  const businesses = readJson<Record<string, BusinessProfile>>(BUSINESSES_KEY, {});
-  const acc = accounts[email];
-  const biz = businesses[`demo_biz_${businessType}`];
-  if (!acc || !biz) {
-    ensureDemoSeeded(businessType);
-    const accounts2 = readJson<Record<string, StoredDemoAccount>>(USERS_KEY, {});
-    const businesses2 = readJson<Record<string, BusinessProfile>>(BUSINESSES_KEY, {});
-    const a2 = accounts2[email];
-    const b2 = businesses2[`demo_biz_${businessType}`];
-    writeJson(SESSION_KEY, { userId: a2.user.id, businessId: b2.id, email });
-    return { user: a2.user, business: b2, mode: 'demo' };
-  }
-  writeJson(SESSION_KEY, { userId: acc.user.id, businessId: biz.id, email });
-  return { user: acc.user, business: biz, mode: 'demo' };
-}
-
 export async function logoutUser(): Promise<void> {
   if (getActiveMode() === 'firebase' && auth) {
     await signOut(auth);
   }
   localStorage.removeItem(SESSION_KEY);
-}
-
-export async function resetDemoWorkspace(businessType: BusinessType): Promise<AuthSession> {
-  ensureDemoSeeded(businessType);
-  return openDemoWorkspace(businessType);
 }
 
 export async function updateBusinessProfile(

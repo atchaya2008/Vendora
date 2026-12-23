@@ -311,7 +311,7 @@ export const InventoryPage: React.FC = () => {
             className="v-btn-primary"
           >
             <Plus className="h-4 w-4" />
-            {t('common_add')} {config.productNoun}
+            {t('common_add')}
           </button>
         }
       />

@@ -173,7 +173,7 @@ export const DashboardPage: React.FC = () => {
           <>
             <Link to="/inventory?action=add" className="v-btn-secondary">
               <Plus className="h-4 w-4" />
-              {t('common_add')} {config.productNoun}
+              {t('common_add')}
             </Link>
             <Link to="/sales?action=new" className="v-btn-primary">
               <ShoppingCart className="h-4 w-4" />
@@ -275,7 +275,7 @@ export const DashboardPage: React.FC = () => {
           onClick={() => navigate('/sales')}
         />
         <StatCard
-          label={`Total ${config.productNounPlural}`}
+          label={t('dash_total_products')}
           value={products.length}
           sublabel={
             config.supportsVariants

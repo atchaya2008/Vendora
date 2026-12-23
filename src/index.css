@@ -106,3 +106,23 @@
 .fade-in {
   animation: fadeIn 0.2s ease-out forwards;
 }
+
+.auth-bg {
+  background-color: #F7F8F3;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(35, 150, 107, 0.14) 0px, transparent 50%),
+    radial-gradient(at 85% 80%, rgba(20, 43, 37, 0.12) 0px, transparent 50%),
+    linear-gradient(to right, rgba(20, 43, 37, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 43, 37, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.dark .auth-bg {
+  background-color: #0E1F1B;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(35, 150, 107, 0.20) 0px, transparent 50%),
+    radial-gradient(at 85% 80%, rgba(184, 229, 197, 0.08) 0px, transparent 50%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}

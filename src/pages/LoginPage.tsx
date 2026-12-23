@@ -48,7 +48,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-ivory dark:bg-forest-dark flex flex-col">
+    <div className="min-h-screen auth-bg flex flex-col">
       <header className="border-b border-slate-border dark:border-white/10 bg-white dark:bg-forest">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
           <Link to="/">
